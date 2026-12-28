@@ -1,0 +1,105 @@
+# ── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.whl
+
+# ── Virtual environments ──────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ── Credentials & secrets ─────────────────────────────────────────────────────
+.env
+*.env
+config/secrets.yaml
+config/secrets.yml
+config/credentials*.yaml
+config/credentials*.json
+*.pem
+*.key
+
+# ── Data — raw files should NOT be committed to git ──────────────────────────
+# Raw downloads can be large; share via DVC, S3, or documented manual steps.
+data/raw/
+data/interim/
+data/processed/
+# Keep the directory skeleton
+!data/raw/.gitkeep
+!data/raw/weather/.gitkeep
+!data/raw/crop_production/.gitkeep
+!data/raw/market_prices/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+# Samples are synthetic fixtures — these ARE committed
+!data/samples/
+# This reference table contains real geographic/census values, not a synthetic
+# observation fixture; exclude it until its source and redistribution rights
+# are established.
+data/samples/district_master_sample.csv
+
+# ── IDE & OS ──────────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Testing & coverage ───────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ── Jupyter ───────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Temporary files and local databases ──────────────────────────────────────
+*.tmp
+*.temp
+*.bak
+*.sqlite
+*.sqlite3
+*.db
+tmp/
+temp/
+.cache/
+
+# Restricted or unverified generated datasets
+# Keep reviewed methodology docs and synthetic observation fixtures only.
+reports/**/*.csv
+reports/collection_log.md
+reports/data_quality_report.md
+reports/disruptions/disruption_summary.md
+
+# Additional credential protection
+.env.*
+!.env.example
+secrets/
+credentials.json
+config/credentials*.yml
+config/local.yaml
+config/local.yml
+config/local.json
+# Local geographic codes and coordinates with unverified source terms.
+config/districts.yaml
+*.pfx
+*.p12
+*.dump
+*.sql.gz
+*.sql.bak
+*.bak
+backups/

@@ -1,0 +1,175 @@
+# Data source configuration for TerraPulse Phase 1
+#
+# This file documents all external data sources: endpoints, parameters,
+# authentication requirements, rate limits, and known limitations.
+# Do NOT embed actual API keys or tokens here.
+
+sources:
+
+  # ────────────────────────────────────────────────────────────────────
+  # SOURCE 1: NASA POWER Daily API (Weather — Gridded/Model)
+  # ────────────────────────────────────────────────────────────────────
+  - id: NASA_POWER
+    name: "NASA POWER Daily Point API"
+    domain: "weather"
+    access_type: "public_api"
+    authentication_required: false
+    base_url: "https://power.larc.nasa.gov/api/temporal/daily/point"
+    documentation_url: "https://power.larc.nasa.gov/docs/services/api/"
+    data_type: "gridded_model"            # NOT station observations
+    spatial_resolution: "0.5° × 0.625°"  # MERRA-2 base resolution
+    temporal_coverage_start: "1981-01-01"
+    temporal_coverage_end: "present"      # ~3 days lag
+    licence: "NASA Open Data – no restrictions, citation required"
+    citation: >
+      NASA/POWER CERES/FLASHFlux/MERRA-2/GEOS 5.12.4 (FP-IT) 0.5° x 0.625°
+      Gridded Daily Data — https://power.larc.nasa.gov
+    request_parameters:
+      community: "AG"            # Agriculture community
+      parameters:
+        - "T2M"          # Temperature at 2 m (°C)
+        - "T2M_MAX"      # Daily max temperature at 2 m (°C)
+        - "T2M_MIN"      # Daily min temperature at 2 m (°C)
+        - "PRECTOTCORR"  # Corrected precipitation (mm/day)
+        - "RH2M"         # Relative humidity at 2 m (%)
+        - "WS10M"        # Wind speed at 10 m (m/s)
+        - "ALLSKY_SFC_SW_DWN"  # Surface shortwave radiation (kWh/m²/day)
+        - "EVPTRNS"      # Evapotranspiration (mm/day) — if available in AG community
+      format: "JSON"
+      time_standard: "LST"
+    rate_limits:
+      requests_per_hour: null     # No documented hard limit
+      max_params_per_request: 20
+      recommended_throttle_seconds: 1.0
+    missing_value_indicator: -999
+    known_limitations:
+      - "Gridded model estimate — not station observation. Spatial mismatch with district boundaries expected."
+      - "EVPTRNS parameter may not be available for all date ranges; verify per request."
+      - "Data for the most recent ~3 days may be preliminary."
+
+  # ────────────────────────────────────────────────────────────────────
+  # SOURCE 2: CEDA API (Market Prices — Ashoka University)
+  # ────────────────────────────────────────────────────────────────────
+  - id: CEDA_AGMARKNET
+    name: "CEDA Agmarknet API (Ashoka University Centre for Economic Data and Analysis)"
+    domain: "market_prices"
+    access_type: "public_api"
+    authentication_required: false
+    base_url: "https://api.ceda.ashoka.edu.in/v1"
+    documentation_url: "https://ceda.ashoka.edu.in"
+    data_type: "market_observations"      # Sourced from AGMARKNET portal
+    temporal_coverage_start: "2010-01-01" # Estimated; verify per commodity
+    temporal_coverage_end: "present"
+    licence: "Research use; review CEDA terms before production use"
+    endpoints:
+      commodities: "GET /agmarknet/commodities"
+      geographies:  "GET /agmarknet/geographies"
+      markets:      "POST /agmarknet/markets"   # body: {commodity, state, district}
+      prices:       "POST /agmarknet/prices"    # body: {commodity, state, district, start_date, end_date, level}
+      quantities:   "POST /agmarknet/quantities"
+    rate_limits:
+      requests_per_minute: null   # Not documented; apply 1 req/sec throttle
+      recommended_throttle_seconds: 1.0
+    known_limitations:
+      - "API availability and uptime not guaranteed — verify before each run."
+      - "Coverage may be incomplete for smaller mandis and recent years."
+      - "Terms of service should be reviewed before large-scale commercial use."
+    fallback_source: "AGMARKNET_MANUAL"
+
+  # ────────────────────────────────────────────────────────────────────
+  # SOURCE 3: AGMARKNET Manual Download (Fallback for market prices)
+  # ────────────────────────────────────────────────────────────────────
+  - id: AGMARKNET_MANUAL
+    name: "AGMARKNET 2.0 Portal Manual Download"
+    domain: "market_prices"
+    access_type: "manual_download"
+    authentication_required: false
+    portal_url: "https://agmarknet.gov.in"
+    data_type: "market_observations"
+    temporal_coverage_start: "2000-01-01" # Estimated
+    temporal_coverage_end: "present"
+    licence: "Government of India Open Data Licence v1.0"
+    manual_download_steps:
+      - "Navigate to https://agmarknet.gov.in"
+      - "Select: State = Andhra Pradesh"
+      - "Select: Commodity (one per session from target list)"
+      - "Select: District (one per session from target list)"
+      - "Set date range (portal may limit to 1 year per query)"
+      - "Click 'Go' and export as CSV or copy table"
+      - "Save to data/raw/market_prices/agmarknet_<commodity>_<district>_<year>.csv"
+      - "Record the download URL, timestamp, and your name in reports/collection_log.md"
+    known_limitations:
+      - "Portal UI exports limited to ~1 year per download; multi-year data requires multiple downloads."
+      - "Column headers and commodity names may differ from CEDA API format — normalise via config/crops.yaml."
+
+  # ────────────────────────────────────────────────────────────────────
+  # SOURCE 4: data.gov.in OGD Portal (Crop Production)
+  # ────────────────────────────────────────────────────────────────────
+  - id: OGD_CROP_PRODUCTION
+    name: "data.gov.in — District-wise Crop Production Statistics"
+    domain: "crop_production"
+    access_type: "api_with_key"
+    authentication_required: true
+    authentication_method: "API key in query parameter (api-key=...)"
+    registration_url: "https://data.gov.in/user/register"
+    base_url: "https://api.data.gov.in/resource/{RESOURCE_ID}"
+    documentation_url: "https://data.gov.in/ogpl_apis"
+    data_type: "administrative_statistics"
+    temporal_coverage_start: "2001-01-01"  # Varies per dataset/state
+    temporal_coverage_end: "2022-01-01"    # Recent years lag; 2020-21 is typically most recent
+    licence: "National Data Sharing and Accessibility Policy (NDSAP) / OGD India Licence v1.0"
+    request_parameters:
+      format: "json"
+      limit: 100            # Paginate with offset parameter
+      filters: "state=Andhra Pradesh"
+    known_resource_ids:
+      - id: "crop-production-statistics-india"  # Placeholder — verify actual resource ID on portal
+        description: "Area, Production and Yield — district-wise, season-wise"
+        verified: false
+    known_limitations:
+      - "API key required — register at data.gov.in before use."
+      - "Most recent crop year available typically lags 2–3 years behind current year."
+      - "Resource IDs must be verified on the portal; IDs can change with dataset updates."
+      - "Post-2022 AP district reorganisation (28 districts) data may not align with 2014–2022 13-district schema."
+    manual_download_steps:
+      - "Register at https://data.gov.in/user/register to obtain API key"
+      - "Search for 'district crop production Andhra Pradesh' on data.gov.in"
+      - "Note the Resource ID from the dataset page"
+      - "Set OGD_API_KEY in config/.env"
+      - "Run: python scripts/run_pipeline.py --domain crop_production"
+
+  # ────────────────────────────────────────────────────────────────────
+  # SOURCE 5: IMD (Supplementary — Station Weather)
+  # ────────────────────────────────────────────────────────────────────
+  - id: IMD_STATION
+    name: "India Meteorological Department — Data Service Portal (Station Data)"
+    domain: "weather"
+    access_type: "registration_required"
+    authentication_required: true
+    authentication_method: "Institutional registration; data may be chargeable"
+    portal_url: "https://dsp.imdpune.gov.in"
+    api_portal_url: "https://api.imd.gov.in"
+    data_type: "station_observation"      # Actual station measurements
+    spatial_coverage: "Individual weather stations — not gridded"
+    temporal_coverage_start: "1901-01-01" # For gridded historical products
+    temporal_coverage_end: "present"
+    licence: "Ministry of Earth Sciences (MoES) data pricing policy; free for research with restrictions"
+    contact: "data.service@imd.gov.in"
+    access_status: "BLOCKED"
+    access_status_details: "Requires institutional registration and possible payment"
+    manual_access_steps:
+      - "Register at https://dsp.imdpune.gov.in"
+      - "Navigate the National Data Centre catalogue"
+      - "Submit a formal data request specifying: state=Andhra Pradesh, parameters=TMAX,TMIN,RAIN, period=2020-2025"
+      - "Await approval and payment processing (if applicable)"
+      - "Place downloaded files in data/raw/weather/imd_station/"
+    gridded_public_datasets:
+      - name: "IMD High-Resolution Daily Gridded Rainfall (0.25°x0.25°)"
+        url: "https://rcc.imdpune.gov.in/"
+        coverage: "1901–2024; may be publicly downloadable"
+        format: "NetCDF / ASCII"
+        note: "Check availability — may not require paid registration"
+    known_limitations:
+      - "Station data access requires institutional registration; may be chargeable for non-government entities."
+      - "API portal (api.imd.gov.in) restricts registration to .gov.in / .nic.in / .res.in email domains."
+      - "Use NASA POWER as primary weather source; treat IMD as supplementary where accessible."

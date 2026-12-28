@@ -1,0 +1,7 @@
+district_id,district_name,date,source_id,data_type,latitude_queried,longitude_queried,T2M,T2M_MAX,T2M_MIN,PRECTOTCORR,RH2M,WS10M,ALLSKY_SFC_SW_DWN,source_file,retrieved_at_utc
+GNT,Guntur,2020-06-01,NASA_POWER,gridded_model,16.30,80.43,28.5,34.0,23.0,5.2,78.0,2.1,5.3,nasa_power_guntur_2020.json,2025-10-01T10:00:00Z
+GNT,Guntur,2020-06-02,NASA_POWER,gridded_model,16.30,80.43,29.1,35.2,24.1,0.0,72.3,3.4,6.1,nasa_power_guntur_2020.json,2025-10-01T10:00:00Z
+KRI,Krishna,2020-06-01,NASA_POWER,gridded_model,16.61,80.65,27.8,33.5,22.5,12.3,81.0,1.8,4.8,nasa_power_krishna_2020.json,2025-10-01T10:00:00Z
+KRI,Krishna,2020-06-02,NASA_POWER,gridded_model,16.61,80.65,30.2,36.0,25.0,0.5,68.5,4.2,6.7,nasa_power_krishna_2020.json,2025-10-01T10:00:00Z
+KNL,Kurnool,2020-06-01,NASA_POWER,gridded_model,15.83,78.04,32.1,38.5,27.0,0.0,45.0,3.0,7.8,nasa_power_kurnool_2020.json,2025-10-01T10:00:00Z
+ANT,Anantapur,2020-06-01,NASA_POWER,gridded_model,14.68,77.60,33.5,40.0,28.5,0.0,40.0,3.5,8.1,nasa_power_anantapur_2020.json,2025-10-01T10:00:00Z

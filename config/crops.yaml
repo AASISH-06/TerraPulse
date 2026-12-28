@@ -1,0 +1,144 @@
+# Canonical commodity list for TerraPulse Phase 1
+#
+# Each commodity maps a canonical_name to known aliases across data sources.
+# Source systems use inconsistent spellings, case conventions, and variety names.
+# The pipeline normalises all incoming names to canonical_name before joining.
+#
+# unit_production : default unit reported in crop production datasets
+# unit_price      : default unit reported in market price datasets
+
+commodities:
+
+  - id: PADDY
+    canonical_name: "Paddy"
+    category: "Cereals"
+    unit_production: "Tonnes"
+    unit_price: "Rs/Quintal"
+    in_scope: true
+    aliases:
+      - "paddy"
+      - "PADDY"
+      - "Rice"
+      - "RICE"
+      - "rice"
+      - "Rice (Paddy)"
+      - "Paddy (Common)"
+      - "Paddy(Common)"
+      - "Dhan"
+      - "DHAN"
+
+  - id: CHILLI
+    canonical_name: "Chilli"
+    category: "Spices"
+    unit_production: "Tonnes"
+    unit_price: "Rs/Quintal"
+    in_scope: true
+    aliases:
+      - "chilli"
+      - "CHILLI"
+      - "Chilly"
+      - "CHILLY"
+      - "Chillies"
+      - "CHILLIES"
+      - "Dry Chilli"
+      - "Dry chillies"
+      - "Dry Chillies"
+      - "Red Chilli"
+      - "Mirchi"
+      - "Mirchi(Red)"
+
+  - id: COTTON
+    canonical_name: "Cotton"
+    category: "Fibre Crops"
+    unit_production: "Bales"          # 1 bale = 170 kg seed cotton (India)
+    unit_price: "Rs/Quintal"
+    in_scope: true
+    aliases:
+      - "cotton"
+      - "COTTON"
+      - "Cotton(lint)"
+      - "Cotton (lint)"
+      - "COTTON(LINT)"
+      - "Cotton(Long Staple)"
+      - "Cotton(Medium Staple)"
+      - "Cotton(Short Staple)"
+      - "Kapas"
+      - "KAPAS"
+
+  - id: MAIZE
+    canonical_name: "Maize"
+    category: "Cereals"
+    unit_production: "Tonnes"
+    unit_price: "Rs/Quintal"
+    in_scope: true
+    aliases:
+      - "maize"
+      - "MAIZE"
+      - "Corn"
+      - "CORN"
+      - "Makka"
+
+  - id: GROUNDNUT
+    canonical_name: "Groundnut"
+    category: "Oilseeds"
+    unit_production: "Tonnes"
+    unit_price: "Rs/Quintal"
+    in_scope: true
+    unit_note: >
+      Crop production data may report groundnut in-shell (pods); market price
+      data often reports groundnut kernel separately. Document which form is
+      used per record; do NOT convert without explicit conversion factor.
+    aliases:
+      - "groundnut"
+      - "GROUNDNUT"
+      - "Peanut"
+      - "PEANUT"
+      - "Groundnut (With Shell)"
+      - "Groundnut (Without Shell)"
+      - "Moongphali"
+
+  - id: RED_GRAM
+    canonical_name: "Red Gram"
+    category: "Pulses"
+    unit_production: "Tonnes"
+    unit_price: "Rs/Quintal"
+    in_scope: true
+    aliases:
+      - "red gram"
+      - "RED GRAM"
+      - "Redgram"
+      - "Tur"
+      - "TUR"
+      - "Arhar"
+      - "ARHAR"
+      - "Pigeon Pea"
+      - "Toor Dal"
+
+  - id: BANANA
+    canonical_name: "Banana"
+    category: "Fruits"
+    unit_production: "Tonnes"
+    unit_price: "Rs/Quintal"
+    in_scope: true
+    unit_note: >
+      Market prices may be quoted per dozen or per Quintal depending on market.
+      Retain original unit in raw data and document conversion in interim step.
+    aliases:
+      - "banana"
+      - "BANANA"
+      - "Banana (Raw)"
+      - "Kela"
+      - "Plantain"
+
+  - id: TOMATO
+    canonical_name: "Tomato"
+    category: "Vegetables"
+    unit_production: "Tonnes"
+    unit_price: "Rs/Quintal"
+    in_scope: true
+    aliases:
+      - "tomato"
+      - "TOMATO"
+      - "Tamatar"
+      - "Tomato(Deshi)"
+      - "Tomato (Hybrid)"

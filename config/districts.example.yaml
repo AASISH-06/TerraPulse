@@ -1,0 +1,150 @@
+# Public, schema-compatible district configuration template.
+#
+# District names, common aliases, and project IDs are descriptive facts used
+# for normalization. LGD/Census codes and representative coordinates are left
+# null: this repository has not established reuse terms for copied code tables,
+# and the original coordinate provenance is undocumented.
+#
+# Before geographic ingestion or district-master generation, copy this file to
+# districts.yaml and fill null reference fields from a source whose terms allow
+# the intended use. Do not invent coordinates or identifiers.
+#
+# References:
+#   Local Government Directory: https://lgdirectory.gov.in/
+#   Census of India: https://censusindia.gov.in/census.website/
+# Census terms require permission before reproducing protected site material.
+# No source-specific redistribution licence is asserted here.
+
+districts:
+  - id: KRI
+    canonical_name: "Krishna"
+    region: "Coastal Andhra"
+    lgd_code: null
+    census_2011_code: null
+    latitude_centroid: null
+    longitude_centroid: null
+    in_scope: true
+    aliases: ["Krishna District", "KRISHNA", "krishna"]
+
+  - id: GNT
+    canonical_name: "Guntur"
+    region: "Coastal Andhra"
+    lgd_code: null
+    census_2011_code: null
+    latitude_centroid: null
+    longitude_centroid: null
+    in_scope: true
+    aliases: ["Guntur District", "GUNTUR", "guntur"]
+
+  - id: KNL
+    canonical_name: "Kurnool"
+    region: "Rayalaseema"
+    lgd_code: null
+    census_2011_code: null
+    latitude_centroid: null
+    longitude_centroid: null
+    in_scope: true
+    aliases: ["Kurnool District", "KURNOOL", "kurnool"]
+
+  - id: WGD
+    canonical_name: "West Godavari"
+    region: "Coastal Andhra"
+    lgd_code: null
+    census_2011_code: null
+    latitude_centroid: null
+    longitude_centroid: null
+    in_scope: true
+    aliases: ["West Godavari District", "WEST GODAVARI", "west godavari", "W.Godavari"]
+
+  - id: EGD
+    canonical_name: "East Godavari"
+    region: "Coastal Andhra"
+    lgd_code: null
+    census_2011_code: null
+    latitude_centroid: null
+    longitude_centroid: null
+    in_scope: true
+    boundary_note: "Post-2014 bifurcation, 4 mandals from Khammam (Telangana) were merged into East Godavari."
+    aliases: ["East Godavari District", "EAST GODAVARI", "east godavari", "E.Godavari"]
+
+  - id: PKS
+    canonical_name: "Prakasam"
+    region: "Coastal Andhra"
+    lgd_code: null
+    census_2011_code: null
+    latitude_centroid: null
+    longitude_centroid: null
+    in_scope: true
+    aliases: ["Prakasam District", "PRAKASAM", "prakasam"]
+
+  - id: NLR
+    canonical_name: "Nellore"
+    region: "Coastal Andhra"
+    lgd_code: null
+    census_2011_code: null
+    latitude_centroid: null
+    longitude_centroid: null
+    in_scope: true
+    aliases: ["Nellore District", "NELLORE", "nellore", "Sri Potti Sriramulu Nellore", "SPSR Nellore"]
+
+  - id: CHT
+    canonical_name: "Chittoor"
+    region: "Rayalaseema"
+    lgd_code: null
+    census_2011_code: null
+    latitude_centroid: null
+    longitude_centroid: null
+    in_scope: true
+    aliases: ["Chittoor District", "CHITTOOR", "chittoor"]
+
+  - id: KDP
+    canonical_name: "Kadapa"
+    region: "Rayalaseema"
+    lgd_code: null
+    census_2011_code: null
+    latitude_centroid: null
+    longitude_centroid: null
+    in_scope: true
+    aliases: ["Y.S.R. Kadapa", "YSR Kadapa", "KADAPA", "kadapa", "Cuddapah", "CUDDAPAH"]
+
+  - id: ANT
+    canonical_name: "Anantapur"
+    region: "Rayalaseema"
+    lgd_code: null
+    census_2011_code: null
+    latitude_centroid: null
+    longitude_centroid: null
+    in_scope: true
+    aliases: ["Anantapur District", "ANANTAPUR", "anantapur", "Anantapuramu", "Anantapuram"]
+
+  - id: VZM
+    canonical_name: "Vizianagaram"
+    region: "Coastal Andhra"
+    lgd_code: null
+    census_2011_code: null
+    latitude_centroid: null
+    longitude_centroid: null
+    in_scope: false
+    exclusion_reason: "Lower AGMARKNET market coverage for target crops in available data."
+
+  - id: SKM
+    canonical_name: "Srikakulam"
+    region: "Coastal Andhra"
+    lgd_code: null
+    census_2011_code: null
+    latitude_centroid: null
+    longitude_centroid: null
+    in_scope: false
+    exclusion_reason: "Lower AGMARKNET market coverage for target crops in available data."
+
+  - id: VSP
+    canonical_name: "Visakhapatnam"
+    region: "Coastal Andhra"
+    lgd_code: null
+    census_2011_code: null
+    latitude_centroid: null
+    longitude_centroid: null
+    in_scope: false
+    exclusion_reason: "Urban-dominant; crop production data less representative for target crops."
+
+post_2022_districts: []

@@ -1,0 +1,9 @@
+district_id,district_name,state_name,fiscal_year,season,commodity,area_ha,production_mt,yield_kg_per_ha,source_id,source_file,retrieved_at_utc
+GNT,Guntur,Andhra Pradesh,2020-21,Kharif,Paddy,120000.0,480000.0,4000.0,OGD_MANUAL,synthetic_fixture,2025-10-01
+GNT,Guntur,Andhra Pradesh,2021-22,Kharif,Paddy,125000.0,510000.0,4080.0,OGD_MANUAL,synthetic_fixture,2025-10-01
+KRI,Krishna,Andhra Pradesh,2020-21,Kharif,Paddy,95000.0,375000.0,3947.4,OGD_MANUAL,synthetic_fixture,2025-10-01
+KRI,Krishna,Andhra Pradesh,2021-22,Kharif,Paddy,98000.0,400000.0,4081.6,OGD_MANUAL,synthetic_fixture,2025-10-01
+KNL,Kurnool,Andhra Pradesh,2020-21,Rabi,Groundnut,45000.0,70000.0,1555.6,OGD_MANUAL,synthetic_fixture,2025-10-01
+KNL,Kurnool,Andhra Pradesh,2021-22,Rabi,Groundnut,43000.0,67000.0,1558.1,OGD_MANUAL,synthetic_fixture,2025-10-01
+ANT,Anantapur,Andhra Pradesh,2020-21,Kharif,Groundnut,350000.0,630000.0,1800.0,OGD_MANUAL,synthetic_fixture,2025-10-01
+GNT,Guntur,Andhra Pradesh,2020-21,Kharif,Chilli,80000.0,120000.0,1500.0,OGD_MANUAL,synthetic_fixture,2025-10-01
