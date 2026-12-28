@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="450" viewBox="0 0 1600 450" role="img" aria-labelledby="title desc">
+  <title id="title">TerraPulse agricultural intelligence banner</title>
+  <desc id="desc">Dark green technical banner with field contours, a pulse line and the TerraPulse title.</desc>
+  <rect width="1600" height="450" fill="#071E18"/>
+  <g opacity="0.16" fill="none" stroke="#86EFAC" stroke-width="1">
+    <path d="M0 90H1600M0 180H1600M0 270H1600M0 360H1600"/>
+    <path d="M160 0V450M320 0V450M480 0V450M640 0V450M800 0V450M960 0V450M1120 0V450M1280 0V450M1440 0V450"/>
+  </g>
+  <g fill="none" stroke="#10B981" stroke-width="3" opacity="0.28">
+    <path d="M-40 370 C170 250 270 410 480 290 S760 170 940 300 S1230 420 1640 220"/>
+    <path d="M-40 405 C180 285 300 445 520 325 S790 205 970 335 S1250 455 1640 255"/>
+  </g>
+  <g fill="none" stroke="#A3B18A" stroke-width="2" opacity="0.22">
+    <path d="M100 350 C280 120 470 390 650 190 S980 90 1160 260 S1390 330 1540 120"/>
+    <path d="M120 380 C320 150 520 420 700 220 S1020 120 1200 290 S1400 360 1580 150"/>
+  </g>
+  <g transform="translate(1120 225)">
+    <circle cx="0" cy="0" r="118" fill="#064E3B" opacity="0.42"/>
+    <circle cx="0" cy="0" r="82" fill="none" stroke="#86EFAC" stroke-width="2" opacity="0.35"/>
+    <path d="M-190 0H-70L-48-38L-18 44L12-76L44 18L66 0H190"
+          fill="none" stroke="#10B981" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="66" cy="0" r="7" fill="#86EFAC"/>
+  </g>
+  <g transform="translate(110 116)">
+    <rect x="0" y="0" width="70" height="70" rx="18" fill="#064E3B" stroke="#10B981" stroke-width="2"/>
+    <path d="M35 54C34 34 39 20 57 10C59 29 54 47 35 54ZM35 54C26 39 19 31 10 24C10 41 20 51 35 54Z"
+          fill="#86EFAC"/>
+  </g>
+  <text x="110" y="245" fill="#F8FAFC" font-family="Arial, Helvetica, sans-serif" font-size="82" font-weight="700">TerraPulse</text>
+  <text x="114" y="300" fill="#A7F3D0" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="600">Agricultural Disruption Intelligence &amp; Analytics</text>
+  <text x="114" y="348" fill="#CBD5E1" font-family="Arial, Helvetica, sans-serif" font-size="22">Weather Intelligence · Crop Analytics · Market Dynamics</text>
+  <text x="114" y="386" fill="#86EFAC" font-family="Arial, Helvetica, sans-serif" font-size="18">Transforming fragmented agricultural data into explainable intelligence.</text>
+</svg>

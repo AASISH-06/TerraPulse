@@ -31,8 +31,8 @@ rather than a verified claim.
 
 ## District configuration
 
-The original private [`config/districts.yaml`](../config/districts.yaml) remains
-present locally and is ignored by Git. The public
+The original private `config/districts.yaml` remains present locally and is
+ignored by Git. The public
 [`config/districts.example.yaml`](../config/districts.example.yaml) is eligible
 and keeps district names, aliases, project IDs, regions and scope metadata.
 LGD/Census codes and centroid coordinates are `null`; no real reference values
@@ -80,9 +80,11 @@ The real geographic district-master sample remains excluded.
 
 ## Git eligibility and file size
 
-The final eligible inventory contains **65 files**. The largest eligible file
-is [`src/terrapulse/dashboard/app.py`](../src/terrapulse/dashboard/app.py) at
-**26,154 bytes**. No eligible file exceeds GitHub's 100 MB per-file limit.
+The historical review inventory contained **65 files**. The current
+README redesign inventory contains **70 eligible files**, including the newly
+created README assets and the independent review archive. The largest eligible
+file is [`src/terrapulse/dashboard/app.py`](../src/terrapulse/dashboard/app.py)
+at **26,154 bytes**. No eligible file exceeds GitHub's 100 MB per-file limit.
 
 The private district configuration and restricted datasets are ignored.
 `sql/schema.sql` and `config/districts.example.yaml` are eligible for Git.
@@ -98,6 +100,24 @@ The README now:
 - Provides secure environment configuration and live-test instructions
 - Preserves caveats for public district reference data
 - Does not claim an MIT or other code license
+
+## README redesign closure
+
+The README was redesigned with:
+
+- an original TerraPulse SVG banner;
+- an original TerraPulse SVG mark;
+- an original project-metrics SVG;
+- verified source-based project metrics;
+- Mermaid system, pipeline and database ER diagrams;
+- complete installation, test and data-governance sections;
+- no dashboard screenshots;
+- no unsupported IBM ownership, sponsorship or official-endorsement claims.
+
+No application screenshot was published. The local dashboard may read
+locally generated reports with data whose redistribution rights remain
+pending, so an owner should not publish a screenshot until visible content
+is synthetic or explicitly cleared.
 
 ## Outstanding non-blocking items
 

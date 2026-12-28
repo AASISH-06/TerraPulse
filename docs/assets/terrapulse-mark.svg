@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192" role="img" aria-labelledby="title desc">
+  <title id="title">TerraPulse mark</title>
+  <desc id="desc">Original green leaf combined with a pulse waveform.</desc>
+  <rect width="192" height="192" rx="44" fill="#071E18"/>
+  <circle cx="96" cy="96" r="68" fill="#064E3B" stroke="#10B981" stroke-width="3"/>
+  <path d="M97 146C93 111 104 77 139 49C142 89 128 130 97 146ZM97 146C79 119 64 104 43 91C45 123 67 143 97 146Z"
+        fill="#86EFAC"/>
+  <path d="M24 96H53L62 77L77 116L92 61L109 106L122 96H168"
+        fill="none" stroke="#10B981" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
